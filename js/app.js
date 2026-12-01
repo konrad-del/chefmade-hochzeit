@@ -901,13 +901,38 @@
      Unknown or missing values leave the generic hero title. */
   var DEFAULT_HERO_TITLE = "Wedding Catering";
   var CALENDAR_URL = "https://calendar.app.google/d9tpBwHNuPxtKbaC8";
+  /* SAMPLE CHEFS: replace with real ones before launch.
+     Seven fictional chefs stay on data-placeholder so the live-hostname
+     guard hides them. Oliver Bendi is the only real chef. */
   var WEDDING_REGIONS = [
     {
       id: "copenhagen",
       name: "Copenhagen & Zealand",
       chefs: [
-        { placeholder: true, food: "assets/img/beyond-figure03.webp" },
-        { placeholder: true, food: "assets/img/beyond-figure02.webp" }
+        {
+          name: "Freja Lindholm",
+          line: "Private-dining chef with a focus on seasonal Nordic produce",
+          menu: [
+            "Chilled cucumber and dill soup with rye crumbs",
+            "Cured trout with fennel and brown butter",
+            "Roasted celeriac, hazelnuts and browned butter",
+            "Buttermilk panna cotta with roasted rhubarb"
+          ],
+          food: "assets/img/beyond-figure02.webp",
+          placeholder: true
+        },
+        {
+          name: "August Skovgaard",
+          line: "Cooks modern Mediterranean menus for intimate celebrations",
+          menu: [
+            "Tomato and basil tart with olive oil",
+            "Grilled octopus with lemon and oregano",
+            "Sea bass with fennel, olives and saffron",
+            "Olive oil cake with citrus and thyme"
+          ],
+          food: "assets/img/beyond-figure03.webp",
+          placeholder: true
+        }
       ]
     },
     {
@@ -927,23 +952,78 @@
           food: "assets/img/beyond-figure01.webp",
           placeholder: false
         },
-        { placeholder: true, food: "assets/img/beyond-figure04.webp" }
+        {
+          name: "Maja Søndergaard",
+          line: "Builds shared wedding menus around the day's best market finds",
+          menu: [
+            "Smoked mackerel on crisp rye with horseradish cream",
+            "Summer peas, mint and soft herbs",
+            "Pan-fried plaice, new potatoes and browned butter",
+            "White chocolate and lingonberry cream"
+          ],
+          food: "assets/img/trends-figure06.webp",
+          placeholder: true
+        }
       ]
     },
     {
       id: "aalborg",
       name: "Aalborg & North Jutland",
       chefs: [
-        { placeholder: true, food: "assets/img/trends-figure05.webp" },
-        { placeholder: true, food: "assets/img/trends-figure06.webp" }
+        {
+          name: "Emil Ravn",
+          line: "Specialises in vegetable-led tasting menus for long tables",
+          menu: [
+            "Burrata with grilled peaches and basil",
+            "Courgette flower with ricotta and lemon",
+            "Charred aubergine, tomato and soft herbs",
+            "Almond and apricot tart"
+          ],
+          food: "assets/img/trends-figure05.webp",
+          placeholder: true
+        },
+        {
+          name: "Astrid Nørgaard",
+          line: "Coastal cooking with a light, seafood-forward style",
+          menu: [
+            "Pickled herring, apple and dill",
+            "Kohlrabi with brown butter and herbs",
+            "Roast halibut, ramson and new-season vegetables",
+            "Dark chocolate with sea buckthorn"
+          ],
+          food: "assets/img/trends-figure01.webp",
+          placeholder: true
+        }
       ]
     },
     {
       id: "odense",
       name: "Odense & Funen",
       chefs: [
-        { placeholder: true, food: "assets/img/dream-menu-figure01.webp" },
-        { placeholder: true, food: "assets/img/trends-figure04.webp" }
+        {
+          name: "Mikkel Vestergaard",
+          line: "Blends classic technique with a contemporary Nordic pantry",
+          menu: [
+            "Heirloom tomatoes, stracciatella and basil oil",
+            "Handmade ravioli with ricotta and sage",
+            "Slow-roasted carrots, labneh and dukkah",
+            "Pistachio cake with honey and yoghurt"
+          ],
+          food: "assets/img/dream-menu-figure01.webp",
+          placeholder: true
+        },
+        {
+          name: "Louise Holm",
+          line: "Known for bright, herb-led plates and unfussy hospitality",
+          menu: [
+            "Beetroot with goat's cheese and toasted seeds",
+            "Langoustine with browned butter and lemon",
+            "Cod with mussels, leeks and white wine",
+            "Apple and cardamom tart"
+          ],
+          food: "assets/img/trends-figure03.webp",
+          placeholder: true
+        }
       ]
     }
   ];
@@ -979,46 +1059,57 @@
       .replace(/"/g, "&quot;");
   }
 
-  function chefMenuHtml(chef, placeholder) {
-    var items = chef && chef.menu;
-    var lis;
-    if (!placeholder && items && items.length) {
-      lis = items.map(function (item) {
-        return "<li>" + escapeHtml(item) + "</li>";
-      }).join("");
-    } else {
-      lis = '<li><span class="ph">[Example menu]</span></li>';
-    }
-    return '<div class="region-chef-menu"><p class="region-menu-label">Example menu</p><ul>' + lis + "</ul></div>";
+  function chefInitials(name) {
+    return String(name || "")
+      .split(/\s+/)
+      .filter(Boolean)
+      .map(function (word) { return word.charAt(0); })
+      .slice(0, 2)
+      .join("")
+      .toUpperCase();
   }
 
-  function chefFoodHtml(chef) {
-    var food = chef && chef.food;
-    if (!food) return "";
-    return '<div class="region-chef-food"><img src="' + escapeHtml(food) + '" alt=""></div>';
+  function chefMenuHtml(chef) {
+    var items = (chef && chef.menu) || [];
+    var lis = items.map(function (item) {
+      return "<li>" + escapeHtml(item) + "</li>";
+    }).join("");
+    return '<div class="region-chef-menu"><p class="region-menu-label">Example menu</p><ul>' + lis + "</ul></div>";
   }
 
   function chefCardHtml(chef) {
     var placeholder = !chef || chef.placeholder !== false;
-    var name = placeholder ? (chef && chef.name) || "[Chef name]" : chef.name;
-    var line = placeholder ? (chef && chef.line) || "[One line]" : chef.line;
+    var name = (chef && chef.name) || "Chef";
+    var line = (chef && chef.line) || "";
     var photo = chef && chef.photo;
+    var food = chef && chef.food;
     var attrs = 'class="region-chef-card"' + (placeholder ? ' data-placeholder' : "");
-    var photoHtml;
+    var avatarHtml;
     if (photo && !placeholder) {
-      photoHtml = '<div class="region-chef-photo"><img src="' + escapeHtml(photo) + '" alt="' + escapeHtml(name) + '"></div>';
+      avatarHtml = '<div class="region-chef-photo"><img src="' + escapeHtml(photo) + '" alt="' + escapeHtml(name) + '"></div>';
     } else {
-      photoHtml = '<div class="region-chef-photo"><span>[Chef photo]</span></div>';
+      avatarHtml = '<div class="region-chef-avatar" aria-hidden="true">' + escapeHtml(chefInitials(name)) + "</div>";
+    }
+    var foodHtml = "";
+    if (food) {
+      foodHtml = (
+        '<div class="region-chef-food">' +
+          '<img src="' + escapeHtml(food) + '" alt="">' +
+          '<div class="region-chef-food-shade" aria-hidden="true"></div>' +
+          chefMenuHtml(chef) +
+        "</div>"
+      );
     }
     return (
       "<article " + attrs + ">" +
-        photoHtml +
-        '<div class="region-chef-copy">' +
-          "<h3>" + (placeholder ? '<span class="ph">' + escapeHtml(name) + "</span>" : escapeHtml(name)) + "</h3>" +
-          "<p>" + (placeholder ? '<span class="ph">' + escapeHtml(line) + "</span>" : escapeHtml(line)) + "</p>" +
-          chefMenuHtml(chef, placeholder) +
+        '<div class="region-chef-head">' +
+          avatarHtml +
+          '<div class="region-chef-id">' +
+            "<h3>" + escapeHtml(name) + "</h3>" +
+            (line ? "<p>" + escapeHtml(line) + "</p>" : "") +
+          "</div>" +
         "</div>" +
-        chefFoodHtml(chef) +
+        foodHtml +
       "</article>"
     );
   }

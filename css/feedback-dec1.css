@@ -142,7 +142,7 @@
 .region-chef-card {
   flex: 0 0 min(320px, 85%);
   scroll-snap-align: start;
-  background: #fff;
+  background: #fdfbf7;
   border: 1px solid #e7e0d4;
   border-radius: 12px;
   overflow: hidden;
@@ -150,53 +150,98 @@
   flex-direction: column;
   min-width: 0;
 }
-.region-chef-photo {
-  aspect-ratio: 4 / 3;
-  background: #eee8dc;
-  overflow: hidden;
+.region-chef-head {
   display: flex;
   align-items: center;
-  justify-content: center;
-  color: #8a8173;
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  gap: 14px;
+  padding: 16px 16px 14px;
+  background: #fdfbf7;
+}
+.region-chef-photo,
+.region-chef-avatar {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.region-chef-photo {
+  background: #eee8dc;
 }
 .region-chef-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 18%;
   display: block;
 }
-.region-chef-copy {
-  padding: 16px 16px 8px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1 1 auto;
+.region-chef-avatar {
+  display: grid;
+  place-items: center;
+  background: #f3ebda;
+  color: #c9a54a;
+  border: 1px solid rgba(201, 165, 74, 0.55);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  line-height: 1;
 }
-.region-chef-copy h3 {
+.region-chef-id {
+  min-width: 0;
+}
+.region-chef-id h3 {
   margin: 0;
   font-size: 18px;
   font-weight: 600;
   letter-spacing: 0;
+  color: #111;
 }
-.region-chef-copy > p {
-  margin: 0;
+.region-chef-id p {
+  margin: 4px 0 0;
   font-size: 13px;
   line-height: 1.4;
   color: #555;
 }
+.region-chef-food {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 260px;
+  aspect-ratio: 4 / 5;
+  background: #111;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.region-chef-food img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.region-chef-food-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(17, 17, 17, 0.92) 0%, rgba(17, 17, 17, 0.80) 55%, rgba(17, 17, 17, 0.45) 85%, rgba(17, 17, 17, 0.25) 100%);
+  pointer-events: none;
+}
 .region-chef-menu {
-  margin-top: 12px;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 24px 18px 18px;
+  color: #fdfbf7;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 .region-menu-label {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #8a7340;
+  color: #e8d5a3;
 }
 .region-chef-menu ul {
   margin: 0;
@@ -206,30 +251,19 @@
 .region-chef-menu li {
   position: relative;
   padding: 3px 0 3px 12px;
-  font-size: 13px;
-  line-height: 1.4;
-  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #fdfbf7;
 }
 .region-chef-menu li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.7em;
+  top: 0.75em;
   width: 5px;
   height: 1px;
-  background: #c9a54a;
-}
-.region-chef-food {
-  aspect-ratio: 16 / 10;
-  background: #eee8dc;
-  overflow: hidden;
-  margin-top: auto;
-}
-.region-chef-food img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+  background: #e8d5a3;
 }
 .region-fallback {
   display: none;
@@ -368,11 +402,30 @@ html.hide-placeholders #region-chefs:not(:has(.region-chef-card:not([data-placeh
   }
 }
 
-/* ----- Optional add-ons: accordion list ----- */
+/* ----- Optional add-ons: accordion list + photo rows ----- */
 .iv2-optional {
   padding: 48px 24px 64px;
 }
+.iv2-opt-group {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+}
 .iv2-opt-group h3 { margin-bottom: 8px; }
+.iv2-opt-media {
+  margin: 0;
+  min-width: 0;
+}
+.iv2-opt-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.iv2-opt-copy { min-width: 0; }
+.iv2-opt-group--fav .iv2-opt-media { order: -1; }
 .iv2-acc {
   display: flex;
   flex-direction: column;
@@ -453,7 +506,11 @@ html.hide-placeholders #region-chefs:not(:has(.region-chef-card:not([data-placeh
   .addon-panel, .addon-toggle svg { transition: none; }
 }
 @media (min-width: 800px) {
-  .iv2-acc { max-width: 820px; }
+  .iv2-opt-group {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .iv2-opt-group--fav .iv2-opt-media { order: 0; }
 }
 
 /* ----- Case study fills ----- */

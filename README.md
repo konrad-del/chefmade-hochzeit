@@ -57,9 +57,9 @@ window.FEATURES = {
 
 A live-hostname guard in the head script sets `stagingPlaceholders` to `false` and adds `html.hide-placeholders` whenever `location.hostname === 'hochzeit.chefmade.de'`. Elements marked `data-placeholder` (the sample reviews, placeholder chef cards, the Guest favourites / Around the venue block, leftover `[Month Year]` / `[Quote]` / `[Rating]`, and the webinar link) are then hidden with CSS before first paint, even if the feature flags are left on by mistake. A reviews strip that only contains placeholder cards is hidden in full. A placeholder-only `#einblicke` section would also be hidden in full; the case study now has real cards, so it stays visible on live, with only the leftover bracketed fields hidden.
 
-`addonrows` is on for **staging only**. It reveals the “Make it yours” divider and a minimalist accordion of optional extras (Wine pairing, Oyster station, Live station, Dessert table, Service staff, Tableware & décor, Premium venues, Event styling, Event photography). Names and short descriptions are drafted; the whole block is still `data-placeholder`, so it never shows on `hochzeit.chefmade.de`. **Sign off the copy, or set `addonrows` back to `false`, before a public launch.**
+`addonrows` is on for **staging only**. It reveals the “Make it yours” divider and a minimalist accordion of optional extras (Wine pairing, Oyster station, Live station, Dessert table, Service staff, Tableware & décor, Premium venues, Event styling, Event photography). Guest favourites is a two-column row with the list on the left and a cake photograph on the right; Around the venue is the mirror, with a set-table photograph on the left and the list on the right. On a small screen each block stacks with the image above the list. The accordion behaviour is unchanged. The whole block is still `data-placeholder`, so it never shows on `hochzeit.chefmade.de`. **Sign off the copy, or set `addonrows` back to `false`, before a public launch.**
 
-`regionchefs` is on. Each region shows exactly two chef cards (photo, name, one line, a short example menu, and a Chefmade food photo). Only Oliver Bendi (Aarhus & East Jutland) is a real chef, with a short version of the case-study menu and a real food photograph. The other chefs are `[Chef name]` / `[Chef photo]` / `[Example menu]` placeholders, still using real Chefmade food photos, and stay on `data-placeholder`. On the live hostname those placeholder cards are hidden. If a selected region then has no visible chef, the chef row is hidden and a small “Talk to our wedding experts” calendar CTA is shown instead. If every card were a placeholder, the whole section would hide on live. Desktop shows the two cards side by side; on a small screen the row is a horizontal swipe.
+`regionchefs` is on. Each region shows exactly two chef cards. The lower block is a real Chefmade food photograph, darkened with a gradient, with the example menu set over it in cream. The chef’s avatar, name and one-line background sit above the photograph. Only Oliver Bendi (Aarhus & East Jutland) is a real chef, with his photograph, a short version of the case-study menu, and a real food photograph. The other seven chefs are fictional samples (believable Danish or Nordic names, generic backgrounds, four-course menus) and stay on `data-placeholder`, with a monogram avatar (cream circle, gold initials) instead of a face photograph. An HTML comment in the markup reads `SAMPLE CHEFS: replace with real ones before launch`. On the live hostname those placeholder cards are hidden. If a selected region then has no visible chef, the chef row is hidden and a small “Talk to our wedding experts” calendar CTA is shown instead. If every card were a placeholder, the whole section would hide on live. Desktop shows the two cards side by side; on a small screen the row is a horizontal swipe.
 
 `webinar` is **off**. The “Free wedding webinar” link sits next to the calendar CTAs with `href="[Webinar link]"` and `data-placeholder`. Turn the flag on and drop `data-placeholder` only when a real URL exists.
 
@@ -139,6 +139,14 @@ Renders from this folder:
 - `shots/r2-regions-aarhus-mobile.png` — Aarhus region, 390 wide
 - `shots/r2-regions-copenhagen-mobile.png` — Copenhagen region, 390 wide
 - `shots/r2-live-guard.png` — `?hostname=hochzeit.chefmade.de` (Aarhus shows Oliver only; Copenhagen shows the calendar CTA)
+- `shots/r3-regions-aarhus-desktop.png` — Aarhus region, 1440 wide, sample chef plus Oliver
+- `shots/r3-regions-copenhagen-desktop.png` — Copenhagen region, 1440 wide, two sample chefs
+- `shots/r3-regions-aarhus-mobile.png` — Aarhus region, 390 wide
+- `shots/r3-regions-copenhagen-mobile.png` — Copenhagen region, 390 wide
+- `shots/r3-live-guard.png` — `?hostname=hochzeit.chefmade.de`, Copenhagen fallback CTA
+- `shots/r3-live-guard-aarhus.png` — live guard with `?region=aarhus`, Oliver only
+- `shots/r3-addons-desktop.png` — optional extras with Guest favourites and Around the venue photo rows, 1440 wide
+- `shots/r3-addons-mobile.png` — optional extras, 390 wide
 
 ## Package
 
