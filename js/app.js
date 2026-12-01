@@ -900,15 +900,14 @@
      ?region=copenhagen|aarhus|aalborg|odense or #region-copenhagen etc.
      Unknown or missing values leave the generic hero title. */
   var DEFAULT_HERO_TITLE = "Wedding Catering";
+  var CALENDAR_URL = "https://calendar.app.google/d9tpBwHNuPxtKbaC8";
   var WEDDING_REGIONS = [
     {
       id: "copenhagen",
       name: "Copenhagen & Zealand",
       chefs: [
-        { placeholder: true },
-        { placeholder: true },
-        { placeholder: true },
-        { placeholder: true }
+        { placeholder: true, food: "assets/img/beyond-figure03.webp" },
+        { placeholder: true, food: "assets/img/beyond-figure02.webp" }
       ]
     },
     {
@@ -919,29 +918,32 @@
           name: "Oliver Bendi",
           photo: "assets/img/oliver-bendi.webp",
           line: "Former sous-chef at Svinkløv Badehotel",
+          menu: [
+            "Antipasti: vitello tonnato, carpaccio with black truffle",
+            "Agnolotti with braised beef",
+            "Saltimbocca",
+            "Tiramisù"
+          ],
+          food: "assets/img/beyond-figure01.webp",
           placeholder: false
         },
-        { placeholder: true },
-        { placeholder: true },
-        { placeholder: true }
+        { placeholder: true, food: "assets/img/beyond-figure04.webp" }
       ]
     },
     {
       id: "aalborg",
       name: "Aalborg & North Jutland",
       chefs: [
-        { placeholder: true },
-        { placeholder: true },
-        { placeholder: true }
+        { placeholder: true, food: "assets/img/trends-figure05.webp" },
+        { placeholder: true, food: "assets/img/trends-figure06.webp" }
       ]
     },
     {
       id: "odense",
       name: "Odense & Funen",
       chefs: [
-        { placeholder: true },
-        { placeholder: true },
-        { placeholder: true }
+        { placeholder: true, food: "assets/img/dream-menu-figure01.webp" },
+        { placeholder: true, food: "assets/img/trends-figure04.webp" }
       ]
     }
   ];
@@ -977,6 +979,25 @@
       .replace(/"/g, "&quot;");
   }
 
+  function chefMenuHtml(chef, placeholder) {
+    var items = chef && chef.menu;
+    var lis;
+    if (!placeholder && items && items.length) {
+      lis = items.map(function (item) {
+        return "<li>" + escapeHtml(item) + "</li>";
+      }).join("");
+    } else {
+      lis = '<li><span class="ph">[Example menu]</span></li>';
+    }
+    return '<div class="region-chef-menu"><p class="region-menu-label">Example menu</p><ul>' + lis + "</ul></div>";
+  }
+
+  function chefFoodHtml(chef) {
+    var food = chef && chef.food;
+    if (!food) return "";
+    return '<div class="region-chef-food"><img src="' + escapeHtml(food) + '" alt=""></div>';
+  }
+
   function chefCardHtml(chef) {
     var placeholder = !chef || chef.placeholder !== false;
     var name = placeholder ? (chef && chef.name) || "[Chef name]" : chef.name;
@@ -995,7 +1016,9 @@
         '<div class="region-chef-copy">' +
           "<h3>" + (placeholder ? '<span class="ph">' + escapeHtml(name) + "</span>" : escapeHtml(name)) + "</h3>" +
           "<p>" + (placeholder ? '<span class="ph">' + escapeHtml(line) + "</span>" : escapeHtml(line)) + "</p>" +
+          chefMenuHtml(chef, placeholder) +
         "</div>" +
+        chefFoodHtml(chef) +
       "</article>"
     );
   }
@@ -1034,6 +1057,10 @@
       track.className = "region-track";
       track.innerHTML = (region.chefs || []).map(chefCardHtml).join("");
       panel.appendChild(track);
+      var fallback = document.createElement("div");
+      fallback.className = "region-fallback";
+      fallback.innerHTML = '<a class="btn btn-green" href="' + CALENDAR_URL + '" target="_blank" rel="noopener noreferrer">Talk to our wedding experts</a>';
+      panel.appendChild(fallback);
       panels.appendChild(panel);
     });
 

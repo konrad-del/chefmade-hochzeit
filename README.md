@@ -59,7 +59,7 @@ A live-hostname guard in the head script sets `stagingPlaceholders` to `false` a
 
 `addonrows` is on for **staging only**. It reveals the “Make it yours” divider and a minimalist accordion of optional extras (Wine pairing, Oyster station, Live station, Dessert table, Service staff, Tableware & décor, Premium venues, Event styling, Event photography). Names and short descriptions are drafted; the whole block is still `data-placeholder`, so it never shows on `hochzeit.chefmade.de`. **Sign off the copy, or set `addonrows` back to `false`, before a public launch.**
 
-`regionchefs` is on. The section heading and region pills are real. Only Oliver Bendi (Aarhus & East Jutland) is a real chef card. The other cards are `[Chef name]` / `[Chef photo]` / `[One line]` placeholders and are hidden on the live hostname. If a selected region then has no visible chefs, the slider collapses. If every card were a placeholder, the whole section would hide on live.
+`regionchefs` is on. Each region shows exactly two chef cards (photo, name, one line, a short example menu, and a Chefmade food photo). Only Oliver Bendi (Aarhus & East Jutland) is a real chef, with a short version of the case-study menu and a real food photograph. The other chefs are `[Chef name]` / `[Chef photo]` / `[Example menu]` placeholders, still using real Chefmade food photos, and stay on `data-placeholder`. On the live hostname those placeholder cards are hidden. If a selected region then has no visible chef, the chef row is hidden and a small “Talk to our wedding experts” calendar CTA is shown instead. If every card were a placeholder, the whole section would hide on live. Desktop shows the two cards side by side; on a small screen the row is a horizontal swipe.
 
 `webinar` is **off**. The “Free wedding webinar” link sits next to the calendar CTAs with `href="[Webinar link]"` and `data-placeholder`. Turn the flag on and drop `data-placeholder` only when a real URL exists.
 
@@ -105,7 +105,7 @@ On landing, `gclid`, `gbraid`, `wbraid` and `utm_*` query params are still copie
 
 ## What’s on the page
 
-Kept: Option C hero (full-bleed `wedding-plan.webp`, no plating frame, gold-rule photo caption, title “Wedding Catering”), the sample-review carousel directly under the hero, the “Our favourite wedding chefs” region section, the three benefit tiles (moved to sit just before How it works), the problem / promise section (four questions on the left, no “The problem” heading; a visually hidden “Common worries about wedding catering” heading remains for accessibility), the included-v2 “What’s included” section (hover explanations, plus the cream optional accordion via `addonrows`), the case-study bento in `#einblicke` (“One wedding, start to finish”, via `casestudy`, now filled with Oliver Bendi / Kristian & Julia), how-it-works, the final calendar CTA with phone / WhatsApp, and the footer.
+Kept: Option C hero (full-bleed `wedding-plan.webp`, no plating frame, title “Wedding Catering”, no photo caption), the sample-review carousel directly under the hero, the “Our favourite wedding chefs” region section, the three benefit tiles (moved to sit just before How it works), the problem / promise section (four questions on the left, no “The problem” heading; a visually hidden “Common worries about wedding catering” heading remains for accessibility), the included-v2 “What’s included” section (hover explanations, plus the cream optional accordion via `addonrows`), the case-study bento in `#einblicke` (“One wedding, start to finish”, via `casestudy`, now filled with Oliver Bendi / Kristian & Julia), how-it-works, the final calendar CTA with phone / WhatsApp, and the footer.
 
 Hidden behind flags (see above): price band, FAQ, leftover form extras (`addons`), the webinar link, contact email, language toggle, sample reviews, placeholder chef cards, and the optional extras block on the live hostname.
 
@@ -132,6 +132,13 @@ Renders from this folder:
 - `shots/dec1-casestudy.png` — case study
 - `shots/dec1-final-cta.png` — final CTA
 - `shots/dec1-live-guard.png` — `?hostname=hochzeit.chefmade.de`, confirming sample reviews and placeholders are hidden
+- `shots/r2-hero-default.png` — hero, default title, 1440 wide
+- `shots/r2-hero-aarhus.png` — hero with `?region=aarhus`
+- `shots/r2-regions-aarhus-desktop.png` — Aarhus region, 1440 wide
+- `shots/r2-regions-copenhagen-desktop.png` — Copenhagen region, 1440 wide
+- `shots/r2-regions-aarhus-mobile.png` — Aarhus region, 390 wide
+- `shots/r2-regions-copenhagen-mobile.png` — Copenhagen region, 390 wide
+- `shots/r2-live-guard.png` — `?hostname=hochzeit.chefmade.de` (Aarhus shows Oliver only; Copenhagen shows the calendar CTA)
 
 ## Package
 

@@ -1191,17 +1191,6 @@ body.shot-form .checkout { padding-top: 40px; padding-bottom: 40px; }
   font-weight: 400;
   letter-spacing: 0;
 }
-.hero-c .magazine-caption {
-  margin-top: 36px;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: rgba(255,255,255,.72);
-  border-left: 1.5px solid var(--gold);
-  padding-left: 14px;
-  font-weight: 500;
-  max-width: 28em;
-  line-height: 1.45;
-}
 @media (min-width: 800px) {
   .hero-c .hero-copy { padding: 140px 48px 88px max(48px, calc((100vw - 1280px) / 2 + 64px)); }
 }
