@@ -50,6 +50,8 @@
     faq: false,
     addons: false,
     addonrows: true,
+    regionchefs: true,
+    webinar: false,
     email: false,
     langtoggle: false,
     stagingPlaceholders: true
@@ -844,7 +846,7 @@
     if (!bento) return;
     var html = document.documentElement;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var force = html.classList.contains("shot-case") || html.classList.contains("shot-full") || reduce;
+    var force = html.classList.contains("shot") || html.classList.contains("shot-case") || html.classList.contains("shot-full") || reduce;
     if (!FEATURES.casestudy && !html.classList.contains("shot-case")) return;
     if (force || !("IntersectionObserver" in window)) {
       bento.classList.add("is-inview");
@@ -888,6 +890,243 @@
         e.preventDefault();
         e.stopPropagation();
         toggleExtra(extraLabel(btn));
+      });
+    });
+  }
+
+
+  /* Region list is data-driven so DE (or other) regions can be added later
+     without rewriting the markup. Ads can preselect a region with
+     ?region=copenhagen|aarhus|aalborg|odense or #region-copenhagen etc.
+     Unknown or missing values leave the generic hero title. */
+  var DEFAULT_HERO_TITLE = "Wedding Catering";
+  var WEDDING_REGIONS = [
+    {
+      id: "copenhagen",
+      name: "Copenhagen & Zealand",
+      chefs: [
+        { placeholder: true },
+        { placeholder: true },
+        { placeholder: true },
+        { placeholder: true }
+      ]
+    },
+    {
+      id: "aarhus",
+      name: "Aarhus & East Jutland",
+      chefs: [
+        {
+          name: "Oliver Bendi",
+          photo: "assets/img/oliver-bendi.webp",
+          line: "Former sous-chef at Svinkløv Badehotel",
+          placeholder: false
+        },
+        { placeholder: true },
+        { placeholder: true },
+        { placeholder: true }
+      ]
+    },
+    {
+      id: "aalborg",
+      name: "Aalborg & North Jutland",
+      chefs: [
+        { placeholder: true },
+        { placeholder: true },
+        { placeholder: true }
+      ]
+    },
+    {
+      id: "odense",
+      name: "Odense & Funen",
+      chefs: [
+        { placeholder: true },
+        { placeholder: true },
+        { placeholder: true }
+      ]
+    }
+  ];
+  window.WEDDING_REGIONS = WEDDING_REGIONS;
+
+  function regionById(id) {
+    if (!id) return null;
+    var key = String(id).toLowerCase();
+    for (var i = 0; i < WEDDING_REGIONS.length; i++) {
+      if (WEDDING_REGIONS[i].id === key) return WEDDING_REGIONS[i];
+    }
+    return null;
+  }
+
+  function readRegionFromLocation() {
+    var params = new URLSearchParams(window.location.search);
+    var fromQuery = regionById(params.get("region"));
+    if (fromQuery) return { region: fromQuery, titled: true };
+    var hash = (window.location.hash || "").replace(/^#/, "");
+    var m = hash.match(/^region-([a-z0-9-]+)$/i);
+    if (m) {
+      var fromHash = regionById(m[1]);
+      if (fromHash) return { region: fromHash, titled: true };
+    }
+    return { region: WEDDING_REGIONS[0] || null, titled: false };
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function chefCardHtml(chef) {
+    var placeholder = !chef || chef.placeholder !== false;
+    var name = placeholder ? (chef && chef.name) || "[Chef name]" : chef.name;
+    var line = placeholder ? (chef && chef.line) || "[One line]" : chef.line;
+    var photo = chef && chef.photo;
+    var attrs = 'class="region-chef-card"' + (placeholder ? ' data-placeholder' : "");
+    var photoHtml;
+    if (photo && !placeholder) {
+      photoHtml = '<div class="region-chef-photo"><img src="' + escapeHtml(photo) + '" alt="' + escapeHtml(name) + '"></div>';
+    } else {
+      photoHtml = '<div class="region-chef-photo"><span>[Chef photo]</span></div>';
+    }
+    return (
+      "<article " + attrs + ">" +
+        photoHtml +
+        '<div class="region-chef-copy">' +
+          "<h3>" + (placeholder ? '<span class="ph">' + escapeHtml(name) + "</span>" : escapeHtml(name)) + "</h3>" +
+          "<p>" + (placeholder ? '<span class="ph">' + escapeHtml(line) + "</span>" : escapeHtml(line)) + "</p>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function initRegionChefs() {
+    var root = qs("#region-chefs");
+    if (!root) return;
+    var pills = qs(".region-pills", root);
+    var panels = qs(".region-panels", root);
+    var title = qs("#region-chefs-title");
+    var hero = qs("#hero-title");
+    if (!pills || !panels) return;
+
+    pills.innerHTML = "";
+    panels.innerHTML = "";
+    WEDDING_REGIONS.forEach(function (region, index) {
+      var pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "region-pill";
+      pill.id = "region-" + region.id;
+      pill.setAttribute("role", "tab");
+      pill.setAttribute("aria-controls", "region-panel-" + region.id);
+      pill.textContent = region.name;
+      pill.addEventListener("click", function () {
+        selectRegion(region.id, { titled: true, updateUrl: true, scroll: false });
+      });
+      pills.appendChild(pill);
+
+      var panel = document.createElement("div");
+      panel.className = "region-panel";
+      panel.id = "region-panel-" + region.id;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", "region-" + region.id);
+      panel.hidden = true;
+      var track = document.createElement("div");
+      track.className = "region-track";
+      track.innerHTML = (region.chefs || []).map(chefCardHtml).join("");
+      panel.appendChild(track);
+      panels.appendChild(panel);
+    });
+
+    function selectRegion(id, opts) {
+      opts = opts || {};
+      var region = regionById(id) || WEDDING_REGIONS[0];
+      if (!region) return;
+      WEDDING_REGIONS.forEach(function (item) {
+        var pill = qs("#region-" + item.id);
+        var panel = qs("#region-panel-" + item.id);
+        var on = item.id === region.id;
+        if (pill) {
+          pill.classList.toggle("is-active", on);
+          pill.setAttribute("aria-selected", on ? "true" : "false");
+          pill.tabIndex = on ? 0 : -1;
+        }
+        if (panel) {
+          panel.classList.toggle("is-active", on);
+          panel.hidden = !on;
+        }
+      });
+      if (title) {
+        title.textContent = "Our favourite wedding chefs in " + region.name;
+      }
+      if (hero) {
+        hero.textContent = opts.titled ? "Wedding Catering in " + region.name : DEFAULT_HERO_TITLE;
+      }
+      if (opts.updateUrl && window.history && window.history.replaceState) {
+        try {
+          var url = new URL(window.location.href);
+          url.searchParams.set("region", region.id);
+          window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+        } catch (e) {}
+      }
+    }
+
+    var initial = readRegionFromLocation();
+    if (initial.region) {
+      selectRegion(initial.region.id, { titled: initial.titled, updateUrl: false });
+    }
+    if (!initial.titled && title) {
+      /* Default landing: show the first region's chefs, but keep a generic heading
+         until a region is chosen or preselected by URL. */
+      title.textContent = "Our favourite wedding chefs";
+    }
+
+    window.addEventListener("hashchange", function () {
+      var next = readRegionFromLocation();
+      if (next.region) selectRegion(next.region.id, { titled: next.titled, updateUrl: false });
+    });
+  }
+
+  function initIncludedCards() {
+    qsa("#dabei .iv2-card").forEach(function (card) {
+      card.addEventListener("click", function (e) {
+        if (e.target.closest("a, button")) return;
+        var open = card.classList.contains("is-open");
+        qsa("#dabei .iv2-card.is-open").forEach(function (el) {
+          if (el !== card) el.classList.remove("is-open");
+        });
+        card.classList.toggle("is-open", !open);
+      });
+      card.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.target !== card) return;
+        e.preventDefault();
+        card.click();
+      });
+    });
+  }
+
+  function initAddonAccordion() {
+    qsa(".addon-item .addon-row").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var item = btn.closest(".addon-item");
+        if (!item) return;
+        var open = item.classList.contains("is-open");
+        var group = item.closest(".iv2-acc");
+        if (group) {
+          qsa(".addon-item.is-open", group).forEach(function (el) {
+            if (el !== item) {
+              el.classList.remove("is-open");
+              var other = el.querySelector(".addon-row");
+              var panel = el.querySelector(".addon-panel");
+              if (other) other.setAttribute("aria-expanded", "false");
+              if (panel) panel.hidden = true;
+            }
+          });
+        }
+        item.classList.toggle("is-open", !open);
+        btn.setAttribute("aria-expanded", open ? "false" : "true");
+        var panel = item.querySelector(".addon-panel");
+        if (panel) panel.hidden = open;
       });
     });
   }
@@ -1018,6 +1257,9 @@
     initInklusive();
     initEditorialRows();
     initCaseStudy();
+    initRegionChefs();
+    initIncludedCards();
+    initAddonAccordion();
     applyDemo();
     document.documentElement.setAttribute("data-app-ready", "1");
   }
