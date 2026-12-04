@@ -24,12 +24,26 @@ python3 -m http.server 8768 --bind 127.0.0.1
 
 The hero title stays “Wedding Catering” when no region is set. These URLs preselect a region on load and change the hero title to “Wedding Catering in {region}”:
 
-- `https://hochzeit.chefmade.de/?region=copenhagen` — Copenhagen & Zealand
-- `https://hochzeit.chefmade.de/?region=aarhus` — Aarhus & East Jutland
-- `https://hochzeit.chefmade.de/?region=aalborg` — Aalborg & North Jutland
-- `https://hochzeit.chefmade.de/?region=odense` — Odense & Funen
+- `https://hochzeit.chefmade.de/?region=copenhagen` — Copenhagen & Zealand (DK)
+- `https://hochzeit.chefmade.de/?region=aarhus` — Aarhus & East Jutland (DK)
+- `https://hochzeit.chefmade.de/?region=odense` — Odense & Funen (DK)
+- `https://hochzeit.chefmade.de/?region=berlin` — Berlin & Brandenburg (DE)
+- `https://hochzeit.chefmade.de/?region=hamburg` — Hamburg & Norddeutschland (DE)
+- `https://hochzeit.chefmade.de/?region=munich` — München & Oberbayern (DE)
+- `https://hochzeit.chefmade.de/?region=rhineland-ruhr` — Rheinland & Ruhrgebiet (DE)
+- `https://hochzeit.chefmade.de/?region=rhine-main` — Rhein-Main & Rhein-Neckar (DE)
 
-Hash equivalents also work: `#region-copenhagen`, `#region-aarhus`, `#region-aalborg`, `#region-odense`. Unknown or missing values leave the generic title. The region list lives in one JS array, `window.WEDDING_REGIONS` in `js/app.js`, so DE regions can be added later as more entries.
+Hash equivalents also work, e.g. `#region-copenhagen` or `#region-rhine-main`. Unknown or missing values leave the generic title. **`?region=aalborg` is retired:** Aalborg & North Jutland is no longer a region, so that key now behaves like an unknown value (generic title, first region shown). Update any Ads URL that still uses it. The region list lives in one JS array, `window.WEDDING_REGIONS` in `js/app.js`; each entry has an `id`, a `market` (`dk` or `de`) and its chefs.
+
+### Market switch (`window.MARKET`)
+
+Eventually there will be one chefmade.dk page (Danish chefs) and one chefmade.de page (German chefs). They differ only in the reviews, “Our favourite wedding chefs in …” and “One wedding, start to finish”. For now everything is on one page. Those blocks carry `data-market="dk"` or `data-market="de"`:
+
+- the reviews strip (`dk`: the current sample reviews are Danish; a German set does not exist yet)
+- the region pills (grouped as Denmark / Germany), the pill groups, the panels and every chef card
+- the “One wedding, start to finish” case study (`dk`: Oliver / Aarhus) and the calendar CTA band right after it (`dk`, so a `de` page does not show two CTA bands in a row)
+
+`window.MARKET` is set in the inline head script and defaults to `"all"` (both markets visible, region pills grouped under “Denmark” and “Germany”). `?market=dk`, `?market=de` and `?market=all` are test hooks. With `dk` or `de` set, CSS hides every `data-market` block of the other market before first paint, the other market's region pills go with them, the group labels are dropped, and a `?region=` of the other market falls back to the first region of the market. **It stays `"all"` for now.** Later: derive it from the hostname (chefmade.dk gives `dk`; chefmade.de and hochzeit.chefmade.de give `de`) in the same head script. The live-hostname guard is independent: placeholders stay hidden on hochzeit.chefmade.de whatever the market.
 
 ## Feature flags
 
@@ -59,7 +73,13 @@ A live-hostname guard in the head script sets `stagingPlaceholders` to `false` a
 
 `addonrows` is on for **staging only**. It reveals the “Make it yours” divider and a minimalist accordion of optional extras (Wine pairing, Oyster station, Live station, Dessert table, Service staff, Tableware & décor, Premium venues, Event styling, Event photography). Guest favourites is a two-column row with the list on the left and a cake photograph on the right; Around the venue is the mirror, with a set-table photograph on the left and the list on the right. On a small screen each block stacks with the image above the list. The accordion behaviour is unchanged. The whole block is still `data-placeholder`, so it never shows on `hochzeit.chefmade.de`. **Sign off the copy, or set `addonrows` back to `false`, before a public launch.**
 
-`regionchefs` is on. Each region shows exactly two chef cards. The lower block is a real Chefmade food photograph, darkened with a gradient, with the example menu set over it in cream. The chef’s avatar, name and one-line background sit above the photograph. Only Oliver Bendi (Aarhus & East Jutland) is a real chef, with his photograph, a short version of the case-study menu, and a real food photograph. The other seven chefs are fictional samples (believable Danish or Nordic names, generic backgrounds, four-course menus) and stay on `data-placeholder`, with a monogram avatar (cream circle, gold initials) instead of a face photograph. An HTML comment in the markup reads `SAMPLE CHEFS: replace with real ones before launch`. On the live hostname those placeholder cards are hidden. If a selected region then has no visible chef, the chef row is hidden and a small “Talk to our wedding experts” calendar CTA is shown instead. If every card were a placeholder, the whole section would hide on live. Desktop shows the two cards side by side; on a small screen the row is a horizontal swipe.
+`regionchefs` is on. Every region lists its real chef cards: a big photo (food or the chef at work), a round profile image over its lower edge, the chef name, the menu name, the courses and the price per person. The menu sits below the photo on a dark panel (cream text on `#111`), because menus of five to eight long courses do not stay legible over a photograph. Desktop shows the cards side by side (a single card is centred); on a small screen the row is a horizontal swipe. All the made-up sample chefs from the previous round are gone; only real data is used.
+
+- **DK (menus from Konrad's brief, in their original language, prices as “… kr. pr. person”):** Copenhagen & Zealand: Davide & Aaron (“Italian Style”, 800) and Nikolaj (“Den store essentielle oplevelse”, 1295). Aarhus & East Jutland: Mark (“Lækker 3 retters menu”, 500) and Niklas (“Bryllupsmenu”, 700, the same card as in Odense). Odense & Funen: Niklas and Mikkel.
+- **Mikkel (Odense chef 2) is missing:** the brief gave no menu or image source. His card is a `data-placeholder` shell, so it shows on staging but is hidden on hochzeit.chefmade.de, where Odense then shows Niklas alone.
+- **DE (one chef per region, as featured on the chefmade.de/private-dining/<region> page; menu name, courses and price as shown there, in German):** Berlin & Brandenburg: Matias Diaz Silva (“EXPERIENCE KLEIN”, ab 145 € pro Person). Hamburg & Norddeutschland: Flemming Borgwardt (“Seasonal Menu – 5 Gänge”, ab 220 € pro Person). München & Oberbayern: Juli (“Eat Different. Gourmet Tasting Menü”, ab 170 € pro Person; the menu page itself says “Signature Tasting Menü” and 160 EUR / Person). Rheinland & Ruhrgebiet: Jakob (“Essenz des Herbstes”, ab 155 € pro Person). Rhein-Main & Rhein-Neckar: Antoine (“Mediterrane Fine-Dining Reise”, ab 117 € pro Person).
+- Images live in `assets/img/chefs/` (`<chef>-avatar.webp` about 240 px, `<chef>-big.webp` up to 1200 px wide).
+- On the live hostname the placeholder cards are hidden. If a selected region then has no visible chef, the chef row is hidden and a small “Talk to our wedding experts” calendar CTA is shown instead. If every card were a placeholder, the whole section would hide on live.
 
 `webinar` is **off**. The “Free wedding webinar” link sits next to the calendar CTAs with `href="[Webinar link]"` and `data-placeholder`. Turn the flag on and drop `data-placeholder` only when a real URL exists.
 
@@ -147,6 +167,9 @@ Renders from this folder:
 - `shots/r3-live-guard-aarhus.png` — live guard with `?region=aarhus`, Oliver only
 - `shots/r3-addons-desktop.png` — optional extras with Guest favourites and Around the venue photo rows, 1440 wide
 - `shots/r3-addons-mobile.png` — optional extras, 390 wide
+- `shots/dkde-chefs-<region>-desktop.png` / `-mobile.png` — region section for copenhagen, aarhus, odense, berlin (desktop also for hamburg, munich, rhineland-ruhr, rhine-main)
+- `shots/dkde-market-dk-*.png` / `dkde-market-de-*.png` — `?market=dk` and `?market=de`
+- `shots/dkde-live-guard*.png` — `?hostname=hochzeit.chefmade.de` for odense, copenhagen and berlin
 
 ## Package
 

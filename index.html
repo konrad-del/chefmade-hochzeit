@@ -53,6 +53,13 @@
     // FEATURES.addonrows is on for staging only (optional extras).
     // FEATURES.webinar stays off until a real webinar URL exists.
     // FEATURES.regionchefs is on; placeholder chef cards stay hidden on live.
+    /* window.MARKET picks which market-specific blocks show: "all" (default,
+       everything on one page), "dk" or "de". Blocks and region pills carry
+       data-market="dk"|"de"; with a market set, the other market's blocks are
+       hidden by CSS before first paint. Later this will come from the hostname
+       (chefmade.dk -> dk; chefmade.de and hochzeit.chefmade.de -> de). It stays
+       "all" for now. ?market=dk|de is a test hook. */
+    window.MARKET = "all";
     window.FEATURES = {
       reviews: true,
       pricing: false,
@@ -78,6 +85,9 @@
         if (live || !window.FEATURES.stagingPlaceholders) {
           document.documentElement.classList.add("hide-placeholders");
         }
+        var qm = q.get("market");
+        if (qm === "dk" || qm === "de" || qm === "all") window.MARKET = qm;
+        document.documentElement.setAttribute("data-market-mode", window.MARKET);
         var shot = q.get("shot");
         if (shot !== null) document.documentElement.classList.add("shot");
         if (shot === "form") document.documentElement.classList.add("shot-form");
@@ -111,6 +121,9 @@
     html.hide-placeholders #region-chefs:not(:has(.region-chef-card:not([data-placeholder]))) {
       display: none !important;
     }
+    /* Market switch (window.MARKET, set above): hide the other market's blocks. */
+    html[data-market-mode="dk"] [data-market="de"],
+    html[data-market-mode="de"] [data-market="dk"] { display: none !important; }
   </style>
 
 </head>
@@ -159,7 +172,7 @@
     </div>
   </section>
 
-  <section class="reviews-strip" data-feature="reviews" data-placeholder hidden aria-label="Reviews from couples">
+  <section class="reviews-strip" data-feature="reviews" data-market="dk" data-placeholder hidden aria-label="Reviews from couples">
     <div class="reviews-strip-inner">
       <div class="reviews-strip-head">
         <div class="reviews-head-main">
@@ -285,7 +298,8 @@
 
   </div><!-- /.hero-stack -->
 
-<!-- SAMPLE CHEFS: replace with real ones before launch -->
+<!-- Chefs: real data only (Danish menus from Konrad's Dec 4 brief, German chefs from chefmade.de/private-dining/<region>).
+       Odense chef 2 (Mikkel) is a data-placeholder gap until his menu and images arrive. See WEDDING_REGIONS in js/app.js. -->
   <section class="region-chefs" id="region-chefs" data-feature="regionchefs" hidden aria-labelledby="region-chefs-title">
     <div class="region-chefs-inner">
       <div class="region-chefs-head">
@@ -657,7 +671,7 @@
     <p class="note">A transparent price — no nasty surprises.</p>
   </section>
 
-  <section class="section" id="einblicke" data-feature="casestudy" hidden>
+  <section class="section" id="einblicke" data-feature="casestudy" data-market="dk" hidden>
     <div class="section-inner">
       <div class="sec-head case-study-head" data-feature="casestudy">
         <div class="kicker">Private villa, Aarhus</div>
@@ -789,7 +803,7 @@
   </section>
 
 
-  <div class="cta-mid" id="cta-casestudy">
+  <div class="cta-mid" id="cta-casestudy" data-market="dk">
     <h2>Talk to our wedding experts</h2>
     <p class="cta-band-note">After 1,000+ weddings, we know how to plan the menu, the timing and the team around you.</p>
     <div class="cta-pair">

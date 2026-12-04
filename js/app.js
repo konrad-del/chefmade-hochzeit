@@ -901,139 +901,248 @@
      Unknown or missing values leave the generic hero title. */
   var DEFAULT_HERO_TITLE = "Wedding Catering";
   var CALENDAR_URL = "https://calendar.app.google/d9tpBwHNuPxtKbaC8";
-  /* SAMPLE CHEFS: replace with real ones before launch.
-     Seven fictional chefs stay on data-placeholder so the live-hostname
-     guard hides them. Oliver Bendi is the only real chef. */
+  /* Chefs per region. Real data only (Dec 4 brief): the Danish menus come
+     from Konrad in their original language; the German chefs are the ones
+     featured on the chefmade.de/private-dining/<region> pages, with the menu
+     name, courses and price as shown there. A chef with placeholder: true is
+     a gap in the content (no data yet): it stays behind data-placeholder, so
+     the live-hostname guard hides it. Each region carries a market ("dk" or
+     "de") for the window.MARKET switch. */
+  var CHEF_IMG = "assets/img/chefs/";
+  var NIKLAS = {
+    name: "Niklas",
+    avatar: CHEF_IMG + "niklas-avatar.webp",
+    big: CHEF_IMG + "niklas-big.webp",
+    bigPos: "50% 30%",
+    alt: "A chef presenting the menu to guests at a long table under a tent",
+    menuName: "Bryllupsmenu",
+    courses: [
+      "Snacks: Gougeres - trøffelcreme - sortfodsskinke / Hjertevaffel - rørt salat af skaldyr - radiser / Krokette af braiserede oksehaler - purløgscreme - puré på mørke bær & sort hvidløg",
+      "Hjemmebagt brød & smør",
+      "CITRUS-RIMMET FÆRØSK LAKS: Passionsfrugtpuré - karamelliseret pastinakcreme - melon - agurk - crudité - urter - vinaigrette på citrusfrugter & estragonolie",
+      "DANSK OKSEMØRBRAD: Kartoffel krokette - sellericreme - grillet løg & syltet løg - hyldeblomst syltet karotte - sennepsfrø - rødvinssauce",
+      "HVID CHOKOLADEMOUSSE MED VANILJE: Kompot på sommerens hengemte bær - havrecrumble - krystalliseret hvid chokolade - tuille - blomster - hjemmelavet vaniljeis"
+    ],
+    price: "700 kr. pr. person"
+  };
   var WEDDING_REGIONS = [
     {
       id: "copenhagen",
+      market: "dk",
       name: "Copenhagen & Zealand",
       chefs: [
         {
-          name: "Freja Lindholm",
-          line: "Private-dining chef with a focus on seasonal Nordic produce",
-          menu: [
-            "Chilled cucumber and dill soup with rye crumbs",
-            "Cured trout with fennel and brown butter",
-            "Roasted celeriac, hazelnuts and browned butter",
-            "Buttermilk panna cotta with roasted rhubarb"
+          name: "Davide & Aaron",
+          avatar: CHEF_IMG + "davide-aaron-avatar.webp",
+          big: CHEF_IMG + "davide-aaron-big.webp",
+          bigPos: "50% 50%",
+          alt: "Oysters on ice with a mignonette",
+          menuName: "Italian Style",
+          courses: [
+            "Snack: Fried pizza with tomatoes sauce, Buffalo mozzarella, fresh truffle and basil.",
+            "Forret: Panfried Norwegian Virgin lobster, Brown butter, soya and mirin sauce, dill oil, crispy chips and fresh mikro greens.",
+            "Hovedret: Fresh orecchiette pasta, White ragout, truffle, seasonal mushrooms and pecorino cheese on top.",
+            "Hovedret: Rio Lucia Teres major Grainfed, cornflakes fried cauliflower, lemon gel, chives emulsion and hazelnut red wine demi-glace. A side of roasted potatoes",
+            "Dessert: Milk chocolate Ganache, salty caramel mou, croccante shield, cacao chips, passion fruit gel, dark chocolate crumble and white chocolate Namelaka."
           ],
-          food: "assets/img/beyond-figure02.webp",
-          placeholder: true
+          price: "800 kr. pr. person"
         },
         {
-          name: "August Skovgaard",
-          line: "Cooks modern Mediterranean menus for intimate celebrations",
-          menu: [
-            "Tomato and basil tart with olive oil",
-            "Grilled octopus with lemon and oregano",
-            "Sea bass with fennel, olives and saffron",
-            "Olive oil cake with citrus and thyme"
+          name: "Nikolaj",
+          avatar: CHEF_IMG + "nikolaj-avatar.webp",
+          big: CHEF_IMG + "nikolaj-big.webp",
+          bigPos: "50% 50%",
+          alt: "A plated main course with micro herbs and a dark sauce",
+          menuName: "Den store essentielle oplevelse",
+          courses: [
+            "SNACK: Puffet havgus med asier og citrontimian",
+            "SNACK: Krustade med citron og ørredrogn",
+            "SNACK: Tærte med jomfruhummer og marinerede broccolistokke",
+            "BRØD: Friskbagt surdejsbrød med pisket smør",
+            "FORRET: Saltet kammusling med sennepsurter, fermenteret melon og græskarkerneolie",
+            "MELLEMRET: Pocheret kulmule med kantareller, spinat og champagne beurre blanc",
+            "HOVEDRET: Oksemørbrad med porrer med saltede pærer og Pedro ximénez",
+            "DESSERT: Hindbærsorbet med appelsintagetes og Original Beans Yuna Edel Weiss 33%"
           ],
-          food: "assets/img/beyond-figure03.webp",
-          placeholder: true
+          price: "1295 kr. pr. person"
         }
       ]
     },
     {
       id: "aarhus",
+      market: "dk",
       name: "Aarhus & East Jutland",
       chefs: [
         {
-          name: "Oliver Bendi",
-          photo: "assets/img/oliver-bendi.webp",
-          line: "Former sous-chef at Svinkløv Badehotel",
-          menu: [
-            "Antipasti: vitello tonnato, carpaccio with black truffle",
-            "Agnolotti with braised beef",
-            "Saltimbocca",
-            "Tiramisù"
+          name: "Mark",
+          avatar: CHEF_IMG + "mark-avatar.webp",
+          big: CHEF_IMG + "mark-big.webp",
+          bigPos: "50% 30%",
+          alt: "Chef Mark plating dishes for a large dinner",
+          menuName: "Lækker 3 retters menu",
+          courses: [
+            "Snack: Løg tærte med løgkompot, nye kartofler og gammelknas til snack",
+            "Brød: Hjemmebagt brød med smør",
+            "Forret: Kylling ballotine med smørstegt Majs, syltet gule beder og kylling sauce til forret.",
+            "Hovedret: Rosastegt okse med ærte franchise, variation af gulerod og kraftig trøffelglace."
           ],
-          food: "assets/img/beyond-figure01.webp",
-          placeholder: false
+          price: "500 kr. pr. person"
         },
-        {
-          name: "Maja Søndergaard",
-          line: "Builds shared wedding menus around the day's best market finds",
-          menu: [
-            "Smoked mackerel on crisp rye with horseradish cream",
-            "Summer peas, mint and soft herbs",
-            "Pan-fried plaice, new potatoes and browned butter",
-            "White chocolate and lingonberry cream"
-          ],
-          food: "assets/img/trends-figure06.webp",
-          placeholder: true
-        }
-      ]
-    },
-    {
-      id: "aalborg",
-      name: "Aalborg & North Jutland",
-      chefs: [
-        {
-          name: "Emil Ravn",
-          line: "Specialises in vegetable-led tasting menus for long tables",
-          menu: [
-            "Burrata with grilled peaches and basil",
-            "Courgette flower with ricotta and lemon",
-            "Charred aubergine, tomato and soft herbs",
-            "Almond and apricot tart"
-          ],
-          food: "assets/img/trends-figure05.webp",
-          placeholder: true
-        },
-        {
-          name: "Astrid Nørgaard",
-          line: "Coastal cooking with a light, seafood-forward style",
-          menu: [
-            "Pickled herring, apple and dill",
-            "Kohlrabi with brown butter and herbs",
-            "Roast halibut, ramson and new-season vegetables",
-            "Dark chocolate with sea buckthorn"
-          ],
-          food: "assets/img/trends-figure01.webp",
-          placeholder: true
-        }
+        NIKLAS
       ]
     },
     {
       id: "odense",
+      market: "dk",
       name: "Odense & Funen",
       chefs: [
+        NIKLAS,
+        /* MISSING: chef 2 for Odense is Mikkel. The brief gave no link for his
+           menu and images ("take menu and images from here"). Placeholder only. */
         {
-          name: "Mikkel Vestergaard",
-          line: "Blends classic technique with a contemporary Nordic pantry",
-          menu: [
-            "Heirloom tomatoes, stracciatella and basil oil",
-            "Handmade ravioli with ricotta and sage",
-            "Slow-roasted carrots, labneh and dukkah",
-            "Pistachio cake with honey and yoghurt"
-          ],
-          food: "assets/img/dream-menu-figure01.webp",
-          placeholder: true
-        },
+          name: "Mikkel",
+          placeholder: true,
+          menuName: "[Menu name]",
+          courses: ["[Courses]"],
+          price: "[Price]"
+        }
+      ]
+    },
+    {
+      id: "berlin",
+      market: "de",
+      name: "Berlin & Brandenburg",
+      chefs: [
         {
-          name: "Louise Holm",
-          line: "Known for bright, herb-led plates and unfussy hospitality",
-          menu: [
-            "Beetroot with goat's cheese and toasted seeds",
-            "Langoustine with browned butter and lemon",
-            "Cod with mussels, leeks and white wine",
-            "Apple and cardamom tart"
+          name: "Matias Diaz Silva",
+          avatar: CHEF_IMG + "matias-avatar.webp",
+          big: CHEF_IMG + "matias-big.webp",
+          bigPos: "50% 15%",
+          alt: "Chef Matias Diaz Silva preparing a whole fish",
+          menuName: "EXPERIENCE KLEIN",
+          courses: [
+            ["INVOLTINI VOM ADLERFISCH", "Rocoto | Süßkartoffel | Koriander | Amalfi-Zitrone"],
+            ["KALBSFILET", "Huacatay | Polenta | Aji Amarillo"],
+            ["ERDBEERE", "Schokolade aus Perú | Disaronno Amaretto"]
           ],
-          food: "assets/img/trends-figure03.webp",
-          placeholder: true
+          price: "ab 145 € pro Person"
+        }
+      ]
+    },
+    {
+      id: "hamburg",
+      market: "de",
+      name: "Hamburg & Norddeutschland",
+      chefs: [
+        {
+          name: "Flemming Borgwardt",
+          avatar: CHEF_IMG + "flemming-avatar.webp",
+          big: CHEF_IMG + "flemming-big.webp",
+          bigPos: "50% 20%",
+          alt: "Chef Flemming Borgwardt zesting a lime",
+          menuName: "Seasonal Menu – 5 Gänge",
+          courses: [
+            ["AMUSE-BOUCHE", "Confierte Forelle · Gurke · Buttermilch · Dillöl · Forellenrogen / Sauerteigbrot mit Salzbutter"],
+            ["LOUP DE MER CARPACCIO", "Buttermilch-Dill · Yuzu · Gurke · Avocado · Radieschen · Brotchip"],
+            ["HANDGEMACHTE PASTA", "Parmesan-Tortelli · Kürbis · Salbei · geröstete Kerne"],
+            ["BARBARIE-ENTE", "Entenbrust · Sellerie · Balsamico-Kirsche · Endivie · Entenjus"],
+            ["ZWETSCHGE", "Zwetschge · Sauerrahm · Mandel · Zimt · Zwetschgensorbet"]
+          ],
+          price: "ab 220 € pro Person"
+        }
+      ]
+    },
+    {
+      id: "munich",
+      market: "de",
+      name: "München & Oberbayern",
+      chefs: [
+        {
+          name: "Juli",
+          avatar: CHEF_IMG + "juli-avatar.webp",
+          big: CHEF_IMG + "juli-big.webp",
+          bigPos: "50% 30%",
+          alt: "Chef Juli tossing prawns in a pan",
+          menuName: "Eat Different. Gourmet Tasting Menü",
+          courses: [
+            ["Tuna Tartar", "mit Grapefruit Soja Sauce und Schalotten"],
+            ["Mini Auberginen Confit", "auf grünem Spiegel, Limette & Schnittlauchöl"],
+            ["Aromatische Entenbrust", "auf Belugalinsen und Blaubeer-Rotwein-Jus"],
+            ["Französische Galette", "gefüllt mit saisonalem Obst, Walnüssen & hausgemachtem Ziegenmilchkaramell"]
+          ],
+          price: "ab 170 € pro Person"
+        }
+      ]
+    },
+    {
+      id: "rhineland-ruhr",
+      market: "de",
+      name: "Rheinland & Ruhrgebiet",
+      chefs: [
+        {
+          name: "Jakob",
+          avatar: CHEF_IMG + "jakob-avatar.webp",
+          big: CHEF_IMG + "jakob-big.webp",
+          bigPos: "50% 25%",
+          alt: "Chef Jakob plating a dish in a kitchen",
+          menuName: "Essenz des Herbstes",
+          courses: [
+            ["Gang 1", "Kräftige Consomé von Waldpilzen | Steinpilzraviolo | pochierte Royal | Gemüseperlen"],
+            ["Gang 2", "Konfiertes Filet vom Skrei | Blattspinat | knuspriges Kartoffelstroh | Schnittlauch Beurre Blanc"],
+            ["Gang 3", "Arrosierter Hirschkalbsrücken im Kräutermantel | Wacholderjus | Rotkraut | Rosenkohlblätter"],
+            ["Gang 4", "Knuspriger Filoteig | Mousse von dunkler Valrhona Schokolade | Zwetschgen Confit | Sauerrahmeis mit Thymian"]
+          ],
+          price: "ab 155 € pro Person"
+        }
+      ]
+    },
+    {
+      id: "rhine-main",
+      market: "de",
+      name: "Rhein-Main & Rhein-Neckar",
+      chefs: [
+        {
+          name: "Antoine",
+          avatar: CHEF_IMG + "antoine-avatar.webp",
+          big: CHEF_IMG + "antoine-big.webp",
+          bigPos: "50% 50%",
+          alt: "Handmade filled pasta in a butter sauce with green asparagus",
+          menuName: "Mediterrane Fine-Dining Reise",
+          courses: [
+            ["Vorspeise", "Oktopus-Kartoffel-Salat"],
+            ["Starter", "Hausgemachte Tortellini | Parmesan Sauce | Ricotta | Erbsen | Minze"],
+            ["Hauptspeise", "Entenbrust | Kirschsauce | Zucchini-Spaghetti | Püree"],
+            ["Dessert", "Antoines Tiramisu"]
+          ],
+          price: "ab 117 € pro Person"
         }
       ]
     }
   ];
   window.WEDDING_REGIONS = WEDDING_REGIONS;
 
+  /* Market switch: window.MARKET is "all" (default, both markets on one page),
+     "dk" or "de". It is set in the head script (?market= test hook; later by
+     hostname). Regions of the other market are skipped here and hidden in CSS. */
+  var MARKET = window.MARKET || "all";
+  var MARKET_LABELS = { dk: "Denmark", de: "Germany" };
+
+  function inMarket(region) {
+    return MARKET === "all" || !region || region.market === MARKET;
+  }
+
+  function firstRegionInMarket() {
+    for (var i = 0; i < WEDDING_REGIONS.length; i++) {
+      if (inMarket(WEDDING_REGIONS[i])) return WEDDING_REGIONS[i];
+    }
+    return WEDDING_REGIONS[0] || null;
+  }
+
   function regionById(id) {
     if (!id) return null;
     var key = String(id).toLowerCase();
     for (var i = 0; i < WEDDING_REGIONS.length; i++) {
-      if (WEDDING_REGIONS[i].id === key) return WEDDING_REGIONS[i];
+      if (WEDDING_REGIONS[i].id === key && inMarket(WEDDING_REGIONS[i])) return WEDDING_REGIONS[i];
     }
     return null;
   }
@@ -1048,7 +1157,7 @@
       var fromHash = regionById(m[1]);
       if (fromHash) return { region: fromHash, titled: true };
     }
-    return { region: WEDDING_REGIONS[0] || null, titled: false };
+    return { region: firstRegionInMarket(), titled: false };
   }
 
   function escapeHtml(s) {
@@ -1059,57 +1168,49 @@
       .replace(/"/g, "&quot;");
   }
 
-  function chefInitials(name) {
-    return String(name || "")
-      .split(/\s+/)
-      .filter(Boolean)
-      .map(function (word) { return word.charAt(0); })
-      .slice(0, 2)
-      .join("")
-      .toUpperCase();
+  /* A course is either a string ("Snack: text", the label before the first
+     colon is set in bold) or [label, text] for the German pages. */
+  function chefCourseHtml(course) {
+    if (Array.isArray(course)) {
+      return "<li><strong>" + escapeHtml(course[0]) + "</strong> " + escapeHtml(course[1]) + "</li>";
+    }
+    var text = String(course == null ? "" : course);
+    var m = text.match(/^([^:]{1,48}:)\s+([\s\S]+)$/);
+    if (m) return "<li><strong>" + escapeHtml(m[1]) + "</strong> " + escapeHtml(m[2]) + "</li>";
+    return "<li>" + escapeHtml(text) + "</li>";
   }
 
-  function chefMenuHtml(chef) {
-    var items = (chef && chef.menu) || [];
-    var lis = items.map(function (item) {
-      return "<li>" + escapeHtml(item) + "</li>";
-    }).join("");
-    return '<div class="region-chef-menu"><p class="region-menu-label">Example menu</p><ul>' + lis + "</ul></div>";
-  }
-
-  function chefCardHtml(chef) {
-    var placeholder = !chef || chef.placeholder !== false;
-    var name = (chef && chef.name) || "Chef";
-    var line = (chef && chef.line) || "";
-    var photo = chef && chef.photo;
-    var food = chef && chef.food;
-    var attrs = 'class="region-chef-card"' + (placeholder ? ' data-placeholder' : "");
+  function chefCardHtml(chef, region) {
+    var placeholder = !chef || chef.placeholder === true;
+    var name = (chef && chef.name) || "[Chef name]";
+    var attrs = 'class="region-chef-card" data-market="' + escapeHtml(region.market) + '"' + (placeholder ? " data-placeholder" : "");
+    var mediaHtml;
     var avatarHtml;
-    if (photo && !placeholder) {
-      avatarHtml = '<div class="region-chef-photo"><img src="' + escapeHtml(photo) + '" alt="' + escapeHtml(name) + '"></div>';
+    if (placeholder || !chef.big) {
+      mediaHtml = '<div class="region-chef-media is-empty"><span>[Chef photo]</span></div>';
     } else {
-      avatarHtml = '<div class="region-chef-avatar" aria-hidden="true">' + escapeHtml(chefInitials(name)) + "</div>";
+      mediaHtml =
+        '<div class="region-chef-media"><img src="' + escapeHtml(chef.big) + '" alt="' + escapeHtml(chef.alt || "") + '"' +
+        ' loading="lazy" style="object-position:' + escapeHtml(chef.bigPos || "50% 50%") + '"></div>';
     }
-    var foodHtml = "";
-    if (food) {
-      foodHtml = (
-        '<div class="region-chef-food">' +
-          '<img src="' + escapeHtml(food) + '" alt="">' +
-          '<div class="region-chef-food-shade" aria-hidden="true"></div>' +
-          chefMenuHtml(chef) +
-        "</div>"
-      );
+    if (placeholder || !chef.avatar) {
+      avatarHtml = '<div class="region-chef-photo is-empty" aria-hidden="true">' + escapeHtml(String(name).charAt(0)) + "</div>";
+    } else {
+      avatarHtml = '<div class="region-chef-photo"><img src="' + escapeHtml(chef.avatar) + '" alt="' + escapeHtml(name) + '" loading="lazy"></div>';
     }
+    var courses = (chef && chef.courses) || [];
     return (
       "<article " + attrs + ">" +
-        '<div class="region-chef-head">' +
-          avatarHtml +
-          '<div class="region-chef-id">' +
+        mediaHtml +
+        '<div class="region-chef-body">' +
+          '<div class="region-chef-head">' +
+            avatarHtml +
             "<h3>" + escapeHtml(name) + "</h3>" +
-            (line ? "<p>" + escapeHtml(line) + "</p>" : "") +
           "</div>" +
+          '<p class="region-menu-name">' + escapeHtml((chef && chef.menuName) || "") + "</p>" +
+          '<ul class="region-chef-courses">' + courses.map(chefCourseHtml).join("") + "</ul>" +
+          '<p class="region-chef-price">' + escapeHtml((chef && chef.price) || "") + "</p>" +
         "</div>" +
-        foodHtml +
       "</article>"
     );
   }
@@ -1125,28 +1226,51 @@
 
     pills.innerHTML = "";
     panels.innerHTML = "";
+    var groups = {};
     WEDDING_REGIONS.forEach(function (region, index) {
+      var group = groups[region.market];
+      if (!group) {
+        var wrap = document.createElement("div");
+        wrap.className = "region-pill-group";
+        wrap.setAttribute("data-market", region.market);
+        wrap.setAttribute("role", "presentation");
+        var label = document.createElement("span");
+        label.className = "region-pill-label";
+        label.setAttribute("aria-hidden", "true");
+        label.textContent = MARKET_LABELS[region.market] || region.market;
+        var row = document.createElement("div");
+        row.className = "region-pill-row";
+        row.setAttribute("role", "presentation");
+        wrap.appendChild(label);
+        wrap.appendChild(row);
+        pills.appendChild(wrap);
+        group = groups[region.market] = row;
+      }
       var pill = document.createElement("button");
       pill.type = "button";
       pill.className = "region-pill";
       pill.id = "region-" + region.id;
+      pill.setAttribute("data-market", region.market);
       pill.setAttribute("role", "tab");
       pill.setAttribute("aria-controls", "region-panel-" + region.id);
       pill.textContent = region.name;
       pill.addEventListener("click", function () {
         selectRegion(region.id, { titled: true, updateUrl: true, scroll: false });
       });
-      pills.appendChild(pill);
+      group.appendChild(pill);
 
       var panel = document.createElement("div");
       panel.className = "region-panel";
       panel.id = "region-panel-" + region.id;
+      panel.setAttribute("data-market", region.market);
       panel.setAttribute("role", "tabpanel");
       panel.setAttribute("aria-labelledby", "region-" + region.id);
       panel.hidden = true;
       var track = document.createElement("div");
       track.className = "region-track";
-      track.innerHTML = (region.chefs || []).map(chefCardHtml).join("");
+      track.innerHTML = (region.chefs || []).map(function (chef) {
+        return chefCardHtml(chef, region);
+      }).join("");
       panel.appendChild(track);
       var fallback = document.createElement("div");
       fallback.className = "region-fallback";
@@ -1157,7 +1281,7 @@
 
     function selectRegion(id, opts) {
       opts = opts || {};
-      var region = regionById(id) || WEDDING_REGIONS[0];
+      var region = regionById(id) || firstRegionInMarket();
       if (!region) return;
       WEDDING_REGIONS.forEach(function (item) {
         var pill = qs("#region-" + item.id);
